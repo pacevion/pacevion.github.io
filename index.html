@@ -1,7 +1,40 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Outdoor running · Pacevion</title>
-<link rel="icon" href="/icon.png"><link rel="stylesheet" href="/site.css"></head>
+<link rel="icon" href="/icon.png"><link rel="stylesheet" href="/site.css?v=2"></head>
 <body><header><a class="brand" href="/"><img src="/icon.png" alt="" width="36" height="36">Pacevion</a><a href="/support">Support</a><a href="/privacy">Privacy</a></header>
 <main><div class="hero"><div><strong>OUTDOOR RUNNING &nbsp; / &nbsp; APPLE WATCH</strong>
 <h1>Your pace.<br><em>Your zone.</em></h1><p>Check your pace and heart rate zone at a glance. Hear your splits as you run, then review the route on your wrist.</p>
-<a class="button" href="/support">Get support ↗</a></div><div class="watch"><img src="/pace.png" alt="Pacevion running screen with five heart rate zones and current pace"></div></div></main><footer>Pacevion &nbsp; / &nbsp; Apple Watch &nbsp; · &nbsp; watchOS 10+ </footer></body></html>
+<a class="button" href="/support">Get support ↗</a></div><div class="gallery" role="region" aria-label="Running screens">
+<div class="watch">
+<img src="/pace.png" width="422" height="514" alt="Live pace and heart rate zones">
+<img src="/heart.png" width="422" height="514" alt="Heart rate and running metrics" aria-hidden="true">
+<img src="/dynamics.png" width="422" height="514" alt="Running dynamics including cadence and stride length" aria-hidden="true">
+</div>
+<div class="slides"><button aria-label="Live pace" aria-pressed="true"></button><button aria-label="Heart rate" aria-pressed="false"></button><button aria-label="Running dynamics" aria-pressed="false"></button>
+<button class="toggle" aria-label="Pause slideshow">Ⅱ</button></div>
+</div></div>
+<script>
+const images = document.querySelectorAll('.watch img');
+const dots = document.querySelectorAll('.slides [aria-pressed]');
+const toggle = document.querySelector('.toggle');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let index = 0, playing = !motion.matches, timer;
+function show(i) {
+  index = i;
+  images.forEach((img, n) => {
+    img.setAttribute('aria-hidden', n !== i);
+    dots[n].setAttribute('aria-pressed', n === i);
+  });
+}
+function schedule() {
+  clearInterval(timer);
+  toggle.textContent = playing ? 'Ⅱ' : '▶';
+  toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+  if (playing && !document.hidden) timer = setInterval(() => show((index + 1) % images.length), 4000);
+}
+dots.forEach((dot, i) => dot.onclick = () => { show(i); schedule(); });
+toggle.onclick = () => { playing = !playing; schedule(); };
+motion.onchange = () => { playing = !motion.matches; schedule(); };
+document.addEventListener('visibilitychange', schedule);
+schedule();
+</script></main><footer>Pacevion &nbsp; / &nbsp; Apple Watch &nbsp; · &nbsp; watchOS 10+ </footer></body></html>
